@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "property_images",
+  "info": {
+    "singularName": "property-image",
+    "pluralName": "property-images",
+    "displayName": "Property Image"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "property_id": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::property.property",
+      "inversedBy": "property_images"
+    }
+  }
+}

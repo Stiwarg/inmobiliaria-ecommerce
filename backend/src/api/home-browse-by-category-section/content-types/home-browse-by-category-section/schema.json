@@ -1,0 +1,54 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_browse_by_category_sections",
+  "info": {
+    "singularName": "home-browse-by-category-section",
+    "pluralName": "home-browse-by-category-sections",
+    "displayName": "Home Browse by category section"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "descriptionIfThereAreNoCategories": {
+      "type": "richtext",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "subtitleIfThereAreNoCategories": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "categoryCard": {
+      "type": "component",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "component": "elements.category-card",
+      "repeatable": true
+    }
+  }
+}

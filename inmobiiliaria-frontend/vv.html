@@ -1,0 +1,773 @@
+<!--<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Urban Nest - User Dashboard</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link
+      as="style"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700;900"
+      onload="this.rel='stylesheet'"
+      rel="stylesheet"
+    />
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1942b3",
+              "background-light": "#f6f6f8",
+              "background-dark": "#111521",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      .sidebar-link {
+        transition: all 0.3s ease;
+      }
+      .sidebar-link:hover {
+        transform: translateX(5px);
+      }
+
+      /* Transiciones suaves para el menú */
+      .sidebar {
+        transition: all 0.3s ease-in-out;
+      }
+
+      .sidebar-collapsed {
+        width: 80px;
+      }
+
+      .sidebar-expanded {
+        width: 280px;
+      }
+
+      .content-expanded {
+        margin-left: 0;
+      }
+
+      .content-collapsed {
+        margin-left: 80px;
+      }
+
+      .menu-text {
+        transition: opacity 0.2s ease-in-out;
+      }
+
+      .menu-text-hidden {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+      }
+
+      .menu-text-visible {
+        opacity: 1;
+        width: auto;
+      }
+
+      /* Estilos para el botón de toggle */
+      .toggle-btn {
+        transition: all 0.3s ease;
+      }
+
+      .toggle-btn:hover {
+        transform: scale(1.1);
+      }
+
+      @media (max-width: 1024px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar-mobile-open {
+          transform: translateX(0);
+        }
+
+        .mobile-overlay {
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
+        }
+
+        .mobile-overlay-open {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200"
+  >
+    <div class="flex flex-col min-h-screen">
+      <header
+        class="bg-white dark:bg-background-dark/50 shadow-sm sticky top-0 z-20"
+      >
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-4">
+              <button
+                id="mobileMenuToggle"
+                class="lg:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-primary dark:hover:text-primary transition-colors"
+              >
+                <span class="material-symbols-outlined">menu</span>
+              </button>
+
+              <div class="text-primary size-7">
+                <svg
+                  fill="none"
+                  viewBox="0 0 48 48"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </div>
+              <h1 class="text-xl font-bold text-gray-900 dark:text-white">
+                Urban Nest
+              </h1>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+              <a
+                class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                >Buy</a
+              >
+              <a
+                class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                >Rent</a
+              >
+              <a
+                class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                >Sell</a
+              >
+              <a
+                class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                >Mortgages</a
+              >
+              <a
+                class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors"
+                href="#"
+                >Find Agent</a
+              >
+            </nav>
+            <div class="flex items-center gap-4">
+              <button
+                class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-primary dark:hover:text-primary transition-colors"
+              >
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+              <button
+                class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-primary dark:hover:text-primary transition-colors"
+              >
+                <span class="material-symbols-outlined">notifications</span>
+              </button>
+              <div
+                class="w-10 h-10 rounded-full bg-cover bg-center"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuA2YXVR6VQsgCvgVLkf2vJkHN5HfgHOdPdZrnFU_tTPQpyksGvTd7jxl6yf_pzMl8e14Z_kVmRi4IXmnMG1m6ZWjcNoSPw5GAQbbXsDLRQ6Dima6fsBHQCYcy9ZNQuXojbgDGPhjQXb32R_2BEaOgNn4HZO9N3F_k2eostH8DOc7XOBuLhScOTJTrwZz1W8kE-BvkV46gaKQKaaR9sjb_A5v5Cxc49deHZweiXiUhiX0V2YLo-fpOp3K0iOztmq0AZg5FXvfj47oidi&quot;);
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div
+        id="mobileOverlay"
+        class="mobile-overlay fixed inset-0 bg-black/50 z-30 lg:hidden"
+      ></div>
+
+      <div class="flex flex-1 relative">
+        <aside
+          id="sidebar"
+          class="sidebar sidebar-expanded fixed lg:sticky top-16 h-[calc(100vh-4rem)] bg-white dark:bg-background-dark/50 shadow-lg z-10 overflow-hidden lg:overflow-visible"
+        >
+          <div class="flex flex-col h-full p-4">
+            <div class="flex items-center justify-between mb-6">
+              <h2
+                class="text-2xl font-bold text-gray-900 dark:text-white menu-text menu-text-visible"
+              >
+                User Dashboard
+              </h2>
+              <button
+                id="sidebarToggle"
+                class="toggle-btn hidden lg:flex p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-primary dark:hover:text-primary transition-colors"
+              >
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+            </div>
+
+            <nav class="flex flex-col space-y-2 flex-1">
+              <a
+                class="sidebar-link flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-lg font-semibold"
+                href="#"
+              >
+                <span class="material-symbols-outlined flex-shrink-0"
+                  >person</span
+                >
+                <span class="menu-text menu-text-visible truncate"
+                  >Personal Information</span
+                >
+              </a>
+              <a
+                class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-primary/10 hover:text-primary rounded-lg font-medium transition-colors"
+                href="#"
+              >
+                <span class="material-symbols-outlined flex-shrink-0"
+                  >favorite_border</span
+                >
+                <span class="menu-text menu-text-visible truncate"
+                  >Saved Properties</span
+                >
+              </a>
+              <a
+                class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-primary/10 hover:text-primary rounded-lg font-medium transition-colors"
+                href="#"
+              >
+                <span class="material-symbols-outlined flex-shrink-0"
+                  >history</span
+                >
+                <span class="menu-text menu-text-visible truncate"
+                  >Contact History</span
+                >
+              </a>
+              <a
+                class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-300 hover:bg-primary/10 hover:text-primary rounded-lg font-medium transition-colors"
+                href="#"
+              >
+                <span class="material-symbols-outlined flex-shrink-0"
+                  >settings</span
+                >
+                <span class="menu-text menu-text-visible truncate"
+                  >Settings</span
+                >
+              </a>
+
+              <div class="flex-1"></div>
+
+              <a
+                class="sidebar-link flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-500/10 rounded-lg font-medium transition-colors mt-auto"
+                href="#"
+              >
+                <span class="material-symbols-outlined flex-shrink-0"
+                  >logout</span
+                >
+                <span class="menu-text menu-text-visible truncate">Logout</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <main
+          class="flex-grow content-expanded transition-all duration-300 lg:ml-0 p-4 lg:p-8"
+        >
+          <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-8">
+              <button
+                id="mobileMenuIndicator"
+                class="lg:hidden flex items-center gap-2 text-primary font-semibold"
+              >
+                <span class="material-symbols-outlined">menu</span>
+                <span>Menu</span>
+              </button>
+              <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+                My Dashboard
+              </h1>
+            </div>
+
+            <section class="mb-12">
+              <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                Profile
+              </h2>
+              <div
+                class="bg-white dark:bg-background-dark/50 p-6 rounded-lg shadow-sm"
+              >
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                  <div
+                    class="w-24 h-24 rounded-full bg-cover bg-center flex-shrink-0"
+                    style="
+                      background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBnpoIbg_RXC-lhGvbigFPeSJW72lb2Qq5EFk3r_oEFy8Y-eSQ_cqGfnepwgnT8ytg0Syh5RhTKTjWpCfhE8Z7YmIwqwZ9N4PH0OGnIqhNg6bJSguXl1C1xdCQZ4jLcgf1O0n1HbCol1f-_VXlvipLTPqvE5XmDLL6rdM1cYAqz5hdgFQ0WstuyWk3GpW7AEOcMJsTeNYpBmKNtRhMU4DHAKzsSoiQ7PBSiF7lHVf3OgZ0nM6-Vpa0fVtRqC-Xsy_x4g-1Hwd4E709l&quot;);
+                    "
+                  ></div>
+                  <div class="text-center sm:text-left">
+                    <p class="text-xl font-bold text-gray-900 dark:text-white">
+                      Sophia Carter
+                    </p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                      sophia.carter@email.com
+                    </p>
+                    <button
+                      class="mt-4 bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-opacity-90 transition-colors"
+                    >
+                      Edit Profile
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="mb-12">
+              <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                Saved Properties
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div
+                  class="bg-white dark:bg-background-dark/50 rounded-lg shadow-sm overflow-hidden group"
+                >
+                  <div class="relative">
+                    <div
+                      class="w-full h-48 bg-cover bg-center"
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDpkwgeDj1veELiSNgeT0YR5NXuWBQsgBl5icwJaqwU7_qfcGSd7_OIxXF6Hu3AnmUBzXC6chwpSUkWvUYsZ3UT0K6-n3V0YtOSwkf7n6fFJxDIwAB-AQjUI3MfAenFiT3uILM4ZpT-XhaF9wJoAkacQUdTK_35LiY6FJWW_Fm_nC_akIXN4h5DmJDjMub0EvYYOD5aQtodJUk5q1VkPnbai5HTmsUZcMA6ls18rQNTJBhPIINT5u7FBJTzL0zUOnwiF20R8hnWlzMF&quot;);
+                      "
+                    ></div>
+                    <div
+                      class="absolute top-2 right-2 bg-primary/20 text-primary px-2 py-1 rounded text-xs font-bold"
+                    >
+                      FOR SALE
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <p class="font-bold text-lg text-gray-900 dark:text-white">
+                      Modern Apartment in Downtown
+                    </p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                      2 beds · 2 baths · 1,200 sq ft
+                    </p>
+                    <p class="text-lg font-bold text-primary mt-2">$550,000</p>
+                  </div>
+                </div>
+                <div
+                  class="bg-white dark:bg-background-dark/50 rounded-lg shadow-sm overflow-hidden group"
+                >
+                  <div class="relative">
+                    <div
+                      class="w-full h-48 bg-cover bg-center"
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDW-JtHLCLzRqFvt_EQrE5MjucumdjQ4A4GuvjUOhyr--mmhAykQ97EB0_J0SHX9kynNgI-hsyCuGbZQRyElJB6MRbEbeKNCbqhsHMITYOxeYpzro9Yop-7aFyn8OQ7nSownZE5fsBSBYZnVWht-CKv1iRZLzZna8iDzJp5sZ-kPea2NuTbUDRyHa6oR_bX3-a4tiAQmgMe9yrwqAvBEAreF49E_rhfGnTJ851MIAITn-2283_IC7qh7Z08mhEq3YHA3NfpEhzqF_eo&quot;);
+                      "
+                    ></div>
+                    <div
+                      class="absolute top-2 right-2 bg-primary/20 text-primary px-2 py-1 rounded text-xs font-bold"
+                    >
+                      FOR RENT
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <p class="font-bold text-lg text-gray-900 dark:text-white">
+                      Cozy House in Suburbia
+                    </p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                      3 beds · 2 baths · 1,800 sq ft
+                    </p>
+                    <p class="text-lg font-bold text-primary mt-2">
+                      $2,800 / month
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                Contact History
+              </h2>
+              <div
+                class="bg-white dark:bg-background-dark/50 rounded-lg shadow-sm divide-y divide-gray-200 dark:divide-gray-700"
+              >
+                <div
+                  class="flex items-center gap-4 p-4 hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors"
+                >
+                  <div
+                    class="bg-primary/10 dark:bg-primary/20 text-primary p-3 rounded-full"
+                  >
+                    <span class="material-symbols-outlined"
+                      >real_estate_agent</span
+                    >
+                  </div>
+                  <div class="flex-grow">
+                    <p class="font-medium text-gray-800 dark:text-gray-200">
+                      Contacted Agent for Downtown Apartment
+                    </p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                      2023-08-15
+                    </p>
+                  </div>
+                  <span
+                    class="material-symbols-outlined text-gray-400 dark:text-gray-500"
+                    >chevron_right</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-4 p-4 hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors"
+                >
+                  <div
+                    class="bg-primary/10 dark:bg-primary/20 text-primary p-3 rounded-full"
+                  >
+                    <span class="material-symbols-outlined">other_houses</span>
+                  </div>
+                  <div class="flex-grow">
+                    <p class="font-medium text-gray-800 dark:text-gray-200">
+                      Inquired about Suburbia House
+                    </p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                      2023-07-22
+                    </p>
+                  </div>
+                  <span
+                    class="material-symbols-outlined text-gray-400 dark:text-gray-500"
+                    >chevron_right</span
+                  >
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("sidebar");
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+        const mobileMenuIndicator = document.getElementById(
+          "mobileMenuIndicator",
+        );
+        const mobileOverlay = document.getElementById("mobileOverlay");
+        const menuTexts = document.querySelectorAll(".menu-text");
+
+        let isSidebarExpanded = true;
+
+        // Función para alternar el menú lateral en desktop
+        function toggleSidebar() {
+          isSidebarExpanded = !isSidebarExpanded;
+
+          if (isSidebarExpanded) {
+            sidebar.classList.remove("sidebar-collapsed");
+            sidebar.classList.add("sidebar-expanded");
+            sidebarToggle.querySelector("span").textContent = "chevron_left";
+
+            // Mostrar textos del menú
+            menuTexts.forEach((text) => {
+              text.classList.remove("menu-text-hidden");
+              text.classList.add("menu-text-visible");
+            });
+          } else {
+            sidebar.classList.remove("sidebar-expanded");
+            sidebar.classList.add("sidebar-collapsed");
+            sidebarToggle.querySelector("span").textContent = "chevron_right";
+
+            // Ocultar textos del menú
+            menuTexts.forEach((text) => {
+              text.classList.remove("menu-text-visible");
+              text.classList.add("menu-text-hidden");
+            });
+          }
+        }
+
+        // Función para abrir/cerrar menú en móvil
+        function toggleMobileMenu() {
+          sidebar.classList.toggle("sidebar-mobile-open");
+          mobileOverlay.classList.toggle("mobile-overlay-open");
+        }
+
+        // Event listeners
+        if (sidebarToggle) {
+          sidebarToggle.addEventListener("click", toggleSidebar);
+        }
+
+        if (mobileMenuToggle) {
+          mobileMenuToggle.addEventListener("click", toggleMobileMenu);
+        }
+
+        if (mobileMenuIndicator) {
+          mobileMenuIndicator.addEventListener("click", toggleMobileMenu);
+        }
+
+        if (mobileOverlay) {
+          mobileOverlay.addEventListener("click", toggleMobileMenu);
+        }
+
+        // Cerrar menú móvil al cambiar a desktop
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 1024) {
+            sidebar.classList.remove("sidebar-mobile-open");
+            mobileOverlay.classList.remove("mobile-overlay-open");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>-->
+<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+  <div class="flex flex-col lg:flex-row gap-8">
+    <aside class="w-full lg:w-1/4 xl:w-1/5">
+      <div class="sticky top-24 space-y-6">
+        <h2 class="text-2xl font-bold">Filtros</h2>
+        <div class="space-y-4">
+          <div>
+            <label
+              class="block text-sm font-medium text-muted-light dark:text-muted-dark"
+              for="price"
+              >Rango de precios</label
+            >
+            <input
+              class="w-full h-2 bg-border-light rounded-lg appearance-none cursor-pointer dark:bg-border-dark accent-primary"
+              id="price"
+              max="2000000"
+              min="0"
+              name="price"
+              type="range"
+            />
+            <div
+              class="flex justify-between text-xs text-muted-light dark:text-muted-dark mt-1"
+            >
+              <span>$0</span>
+              <span>$2,000,000+</span>
+            </div>
+          </div>
+          <div>
+            <label
+              class="block text-sm font-medium text-muted-light dark:text-muted-dark"
+              for="location"
+              >Ubicación</label
+            >
+            <div class="relative">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-light dark:text-muted-dark"
+                >location_on</span
+              >
+              <input
+                class="w-full pl-10 pr-4 py-2 rounded-lg border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark focus:ring-primary focus:border-primary"
+                id="location"
+                placeholder="Ciudad, barrio..."
+                type="text"
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              class="block text-sm font-medium text-muted-light dark:text-muted-dark"
+              for="property-type"
+              >Tipo de inmueble</label
+            >
+            <select
+              class="w-full mt-1 block pl-3 pr-10 py-2 text-base border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg"
+              id="property-type"
+            >
+              <option>Todos</option>
+              <option>Apartamento</option>
+              <option>Casa</option>
+              <option>Villa</option>
+              <option>Loft</option>
+            </select>
+          </div>
+          <div>
+            <label
+              class="block text-sm font-medium text-muted-light dark:text-muted-dark"
+              for="bedrooms"
+              >Habitaciones</label
+            >
+            <div class="flex space-x-2 mt-1">
+              <button
+                class="flex-1 py-2 text-sm border border-border-light dark:border-border-dark rounded-lg bg-primary text-white"
+              >
+                Cualquiera
+              </button>
+              <button
+                class="flex-1 py-2 text-sm border border-border-light dark:border-border-dark rounded-lg hover:bg-border-light dark:hover:bg-border-dark"
+              >
+                1
+              </button>
+              <button
+                class="flex-1 py-2 text-sm border border-border-light dark:border-border-dark rounded-lg hover:bg-border-light dark:hover:bg-border-dark"
+              >
+                2
+              </button>
+              <button
+                class="flex-1 py-2 text-sm border border-border-light dark:border-border-dark rounded-lg hover:bg-border-light dark:hover:bg-border-dark"
+              >
+                3
+              </button>
+              <button
+                class="flex-1 py-2 text-sm border border-border-light dark:border-border-dark rounded-lg hover:bg-border-light dark:hover:bg-border-dark"
+              >
+                4+
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="w-full lg:w-3/4 xl:w-4/5">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div
+          class="bg-card-light dark:bg-card-dark rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 group"
+        >
+          <div class="relative">
+            <img
+              alt="Modern apartment"
+              class="w-full h-56 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV-XByhMqXA8Wc9IGX4LvLh3OtErskXI9UimhjOIvBQf3GFDV5iTDTAozI7KX-yPTG4N3bMWwSdxTutXJoEfzJzUVOqvqC5sfSI8EcICAGvl1MWKYRqxilu_54S4hFpg2tI0PHKggpM6RTFL5XehJNBHd4-2cBUxbXfD3hglw3EG2NGShLkuM4C7U0n4PDdWATWXiJP7QHoOl5RAF5N8K1D4xfJX8r2BlilNAtZzk5Vu-MiCWOry5t8DWxJ3tEtzPZiPQBWGTs_23l"
+            />
+            <div
+              class="absolute top-2 right-2 bg-accent text-white text-xs font-bold px-2 py-1 rounded-full"
+            >
+              EN VENTA
+            </div>
+          </div>
+          <div class="p-4 space-y-3">
+            <h3
+              class="text-lg font-bold text-foreground-light dark:text-foreground-dark truncate"
+            >
+              Apartamento Moderno en el Centro
+            </h3>
+            <p class="text-primary font-semibold text-xl">$450,000</p>
+            <div
+              class="flex items-center text-muted-light dark:text-muted-dark text-sm space-x-4"
+            >
+              <div class="flex items-center space-x-1">
+                <span class="material-symbols-outlined text-base">bed</span>
+                <span>2 habs</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <span class="material-symbols-outlined text-base">bathtub</span>
+                <span>2 baños</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted-light dark:text-muted-dark">
+              <span class="material-symbols-outlined text-base align-middle"
+                >location_on</span
+              >
+              Sunnyvale, CA
+            </p>
+            <button
+              class="w-full mt-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-primary hover:bg-primary/90 transition-colors"
+            >
+              Ver más
+            </button>
+          </div>
+        </div>
+        <div
+          class="bg-card-light dark:bg-card-dark rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 group"
+        >
+          <div class="relative">
+            <img
+              alt="Cozy house"
+              class="w-full h-56 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyD2K87MnGVTRm4Q64HQHI3RHAsndBJXXRtgppOwm-3eHd9te7gxcQnPH2RuO0RUm_GfSEun8i3RMFINNSph6k9PY-hL7nuqe0Zy6aIoiZIN8IyoL9Pj0_U724RkxVIP0z4BNOJQFXHInvUiTiYKJrKfQqT5-hODWOt3hafTJPVeHweta3Lv30fNamYUMJTXe9_2uIMkoELuvBowwGuLN9RqTrJ9_YK73NN_FOM6ijgoLv158duGJGYPgP6Vqm9B8H88iXIHevuuUd"
+            />
+            <div
+              class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full"
+            >
+              EN ALQUILER
+            </div>
+          </div>
+          <div class="p-4 space-y-3">
+            <h3
+              class="text-lg font-bold text-foreground-light dark:text-foreground-dark truncate"
+            >
+              Casa Acogedora en Suburbio
+            </h3>
+            <p class="text-primary font-semibold text-xl">$3,200/mes</p>
+            <div
+              class="flex items-center text-muted-light dark:text-muted-dark text-sm space-x-4"
+            >
+              <div class="flex items-center space-x-1">
+                <span class="material-symbols-outlined text-base">bed</span>
+                <span>3 habs</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <span class="material-symbols-outlined text-base">bathtub</span>
+                <span>2 baños</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted-light dark:text-muted-dark">
+              <span class="material-symbols-outlined text-base align-middle"
+                >location_on</span
+              >
+              Northwood, OH
+            </p>
+            <button
+              class="w-full mt-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-primary hover:bg-primary/90 transition-colors"
+            >
+              Ver más
+            </button>
+          </div>
+        </div>
+        <div
+          class="bg-card-light dark:bg-card-dark rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 group"
+        >
+          <div class="relative">
+            <img
+              alt="Luxury condo"
+              class="w-full h-56 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOnFTX0jFzAekgcBsfgGmHZk1owAtaDij2XDlx0bM9UsHtlspMOQEtDP-C9ZXfjz7L1L5-BATFCjipnmeSdw0EhbHk-gVJoi1xKCe525Ftjt4mWnS1cEtgd9jioo4Vce31EGFXxOxhmnNvzVbvkd9-8z6kQ1FECjrVLpH_oQIsl2UwvnvRzKF36-F_7YhmQzchSfTpmpq6laZ-DQC_gbmT9o8Hl_AaO4zliRj6Tv4GD_JosxerlKv55Eq_129Mon4hLgeB1m3FxY5e"
+            />
+            <div
+              class="absolute top-2 right-2 bg-accent text-white text-xs font-bold px-2 py-1 rounded-full"
+            >
+              EN VENTA
+            </div>
+          </div>
+          <div class="p-4 space-y-3">
+            <h3
+              class="text-lg font-bold text-foreground-light dark:text-foreground-dark truncate"
+            >
+              Condominio de Lujo con Vistas
+            </h3>
+            <p class="text-primary font-semibold text-xl">$1,200,000</p>
+            <div
+              class="flex items-center text-muted-light dark:text-muted-dark text-sm space-x-4"
+            >
+              <div class="flex items-center space-x-1">
+                <span class="material-symbols-outlined text-base">bed</span>
+                <span>2 habs</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <span class="material-symbols-outlined text-base">bathtub</span>
+                <span>3 baños</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted-light dark:text-muted-dark">
+              <span class="material-symbols-outlined text-base align-middle"
+                >location_on</span
+              >
+              Miami, FL
+            </p>
+            <button
+              class="w-full mt-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-primary hover:bg-primary/90 transition-colors"
+            >
+              Ver más
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

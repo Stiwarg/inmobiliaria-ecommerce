@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "business_roles",
+  "info": {
+    "singularName": "business-role",
+    "pluralName": "business-roles",
+    "displayName": "Business Role"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Admin",
+        "Agent",
+        "Client"
+      ]
+    },
+    "users": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "business_role"
+    }
+  }
+}

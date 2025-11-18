@@ -1,0 +1,77 @@
+{
+  "kind": "collectionType",
+  "collectionName": "users",
+  "info": {
+    "singularName": "user",
+    "pluralName": "users",
+    "displayName": "User"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "users-permissions": {
+      "advanced": {
+        "defaultRole": "authenticated"
+      }
+    }
+  },
+  "attributes": {
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "password": {
+      "type": "password",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": false
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "image_strapi": {
+      "type": "media",
+      "multiple": false,
+      "required": false
+    },
+    "role": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.role",
+      "inversedBy": "users"
+    },
+    "agency": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::agency.agency",
+      "inversedBy": "users"
+    },
+    "business_role": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::business-role.business-role",
+      "inversedBy": "users"
+    },
+    "seller_transactions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::transaction.transaction",
+      "mappedBy": "seller"
+    },
+    "listings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::listing.listing",
+      "mappedBy": "user_id"
+    }
+  }
+}

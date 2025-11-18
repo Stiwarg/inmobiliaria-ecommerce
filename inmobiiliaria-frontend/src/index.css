@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* Modo oscuro - ahora se configura diferente */
+  --color-scheme: light;
+
+  /* Tus colores personalizados */
+  --color-primary: #1e40af;
+  --color-secondary: #10b981;
+  --color-background-light: #ffffff;
+  --color-background-dark: #0d1117;
+  --color-surface-light: #f9fafb;
+  --color-surface-dark: #161b22;
+  --color-muted-light: #6b7280;
+  --color-muted-light2: #64748b;
+  --color-muted-foreground: #e2e8f0;
+  --color-muted-dark: #9ca3af;
+  --color-contrast-light: #111827;
+  --color-contrast-dark: #f9fafb;
+  --color-border: #e2e8f0;
+  --color-foreground: #0f172a;
+
+  /* Fuentes */
+  --font-family-display: "Inter", sans-serif;
+  --font-family-body: "Poppins", sans-serif;
+
+  /* Border radius */
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+}
+
+:root {
+  --color-background: var(--color-background-light);
+  --color-surface: var(--color-surface-light);
+  --color-muted: var(--color-muted-light);
+  --color-contrast: var(--color-contrast-light);
+}
+
+.dark {
+  --color-background-light: #0d1117;
+  --color-background-dark: #ffffff;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-contrast);
+  font-family: var(--font-family-body);
+}

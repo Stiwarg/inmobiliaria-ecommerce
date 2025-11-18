@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_elements_client_cards",
+  "info": {
+    "displayName": "Client Card"
+  },
+  "options": {},
+  "attributes": {
+    "nameClient": {
+      "type": "string",
+      "required": true
+    },
+    "testimonial": {
+      "type": "richtext",
+      "required": false
+    },
+    "imageUser": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    }
+  },
+  "config": {}
+}

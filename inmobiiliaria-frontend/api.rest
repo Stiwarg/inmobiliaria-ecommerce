@@ -1,0 +1,52 @@
+GET http://localhost:1337/api/home?populate=imageUrl
+Authorization: Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+### Esta funciona
+GET http://localhost:1337/api/listings
+Authorization:Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+### Esta funciona
+GET http://localhost:1337/api/business-roles?filters[name][$in][0]=Agent&filters[name][$in][1]=Client
+Authorization:Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+### Esta no funciona
+GET http://localhost:1337/api/listings?populate[property_id]=*&filters[property_id][is_featured][$eq]=true&filters[status_listing][$eq]=active&filters[publishedAt][$notNull]=true
+Authorization:Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+###
+GET http://localhost:1337/api/listings?populate[property_id][populate][property_images][populate]=image&populate[property_id][fields][0]=title&populate[property_id][fields][1]=price&populate[property_id]&populate[property_id][fields][3]=address&filters[property_id][is_featured][$eq]=true&filters[status_listing][$eq]=active
+Authorization:Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+### Esta es para ver solo la estructura
+GET http://localhost:1337/api/listings?populate=*&filters[status_listing][$contains]=active
+Authorization:Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+### 
+GET http://localhost:1337/api/property-images?populate=image
+Authorization:Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+###
+GET http://localhost:1337/api/listings?filters[status_listing][$eq]=active&filters[property_id][is_featured][$eq]=true&populate[property_id][fields][0]=title&populate[property_id][fields][1]=price&populate[property_id][fields][2]=address&populate[property_id][fields][3]=description&populate[property_id][populate][property_images][populate][image][fields][0]=url&populate[property_id][populate][property_images][populate][image][fields][1]=alternativeText
+Authorization:Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+###
+GET http://localhost:1337/api/listings?filters[status_listing][$eq]=active&filters[property_id][is_featured][$eq]=true&populate[property_id][fields][0]=title&populate[property_id][fields][1]=price&populate[property_id][fields][2]=address&populate[property_id][populate][property_images][populate][image][fields][0]=url&populate[property_id][populate][property_images][populate][image][fields][1]=alternativeText
+
+
+###
+GET http://localhost:1337/api/home-featured-section
+Authorization: Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+###
+GET http://localhost:1337/api/listings?filters[status_listing][$eq]=active&filters[property_id][is_featured][$eq]=true&pagination[limit]=6&populate[property_id][fields][0]=title&populate[property_id][fields][1]=price&populate[property_id][fields][2]=address&populate[property_id][fields][3]=description&populate[property_id][populate][property_images][populate][image][fields][0]=url&populate[property_id][populate][property_images][populate][image][fields][1]=alternativeText
+Authorization: Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+###
+GET http://localhost:1337/api/home-browse-by-category-section?populate=*
+Authorization: Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+###
+GET http://localhost:1337/api/home-browse-by-category-section?populate[categoryCard][populate]=imageCategory
+Authorization: Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536
+
+///home-browse-by-category-section?populate[categoryCard][populate]=imageCategory
+
+###
+GET http://localhost:1337/api/home-clients-section?filters[is_featured][$eq]=true&populate[clientCards][populate]=imageUser
+Authorization: Bearer 6b0ca1509927c9952a887cd5d719afea2a0391fb9fe4717e4dde43013ed7c1f11770caab9ad33459c5dec69df197c95e0d8f36008422397fee148a3901061dfa9ad9de54ddf7cc8c036ba7d6c31190f7ee36a503c8589cb9dc4b222d121b9e8fe9c7ed555aa3aca8aee10b0862f50dd740b58fb61f98d8a23a61b55dfab04536

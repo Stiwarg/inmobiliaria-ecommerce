@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Vida es un Parche | Jhon Estiven González Marín</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== VARIABLES Y RESET ===== */
+      :root {
+        --color-primary: #0a0a0a;
+        --color-secondary: #1a1a1a;
+        --color-accent: #ffd700;
+        --color-accent-alt: #00a8ff;
+        --color-text: #f5f5f5;
+        --color-text-secondary: #b0b0b0;
+        --color-border: #333333;
+        --font-primary: "Montserrat", sans-serif;
+        --font-secondary: "Orbitron", sans-serif;
+        --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        --border-radius: 8px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-primary);
+        background-color: var(--color-primary);
+        color: var(--color-text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ===== TIPOGRAFÍA ===== */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-secondary);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        letter-spacing: -0.5px;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+        margin-bottom: 3rem;
+      }
+
+      h2:after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--color-accent);
+      }
+
+      h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        margin-bottom: 1.5rem;
+        font-weight: 300;
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-title h2:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* ===== LAYOUT GENERAL ===== */
+      section {
+        padding: 6rem 0;
+        position: relative;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-dark {
+        background-color: var(--color-secondary);
+      }
+
+      .section-divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--color-border),
+          transparent
+        );
+        margin: 2rem 0;
+      }
+
+      /* ===== ANIMACIONES ===== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== HEADER Y NAVEGACIÓN ===== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background-color: rgba(10, 10, 10, 0.9);
+        backdrop-filter: blur(10px);
+        transition: var(--transition);
+        padding: 1rem 0;
+      }
+
+      header.scrolled {
+        padding: 0.5rem 0;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: var(--font-secondary);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text);
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: var(--color-accent);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-menu li {
+        margin-left: 2rem;
+      }
+
+      .nav-menu a {
+        color: var(--color-text);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-menu a:after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--color-accent);
+        transition: var(--transition);
+      }
+
+      .nav-menu a:hover {
+        color: var(--color-accent);
+      }
+
+      .nav-menu a:hover:after {
+        width: 100%;
+      }
+
+      .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--color-text);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* ===== HERO SECTION ===== */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--color-primary) 0%,
+          var(--color-secondary) 100%
+        );
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,215,0,0.03)"/></svg>')
+          no-repeat center center;
+        background-size: cover;
+        z-index: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        width: 60%;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+        color: var(--color-accent);
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-weight: 500;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+      }
+
+      .hero-description {
+        font-size: 1.2rem;
+        color: var(--color-text-secondary);
+        margin-bottom: 2.5rem;
+        max-width: 600px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background-color: transparent;
+        color: var(--color-accent);
+        border: 2px solid var(--color-accent);
+        border-radius: var(--border-radius);
+        text-decoration: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .btn:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: var(--color-accent);
+        transition: var(--transition);
+        z-index: -1;
+      }
+
+      .btn:hover {
+        color: var(--color-primary);
+      }
+
+      .btn:hover:before {
+        left: 0;
+      }
+
+      .hero-image {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40%;
+        height: 80%;
+        background-color: var(--color-secondary);
+        border-radius: 20px 0 0 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-secondary);
+        font-style: italic;
+      }
+
+      /* ===== CAPÍTULOS ===== */
+      .chapter {
+        margin-bottom: 6rem;
+      }
+
+      .chapter-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .chapter-image {
+        height: 400px;
+        background-color: var(--color-secondary);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-secondary);
+        font-style: italic;
+      }
+
+      .chapter-text {
+        padding: 2rem 0;
+      }
+
+      .chapter-number {
+        font-size: 1rem;
+        color: var(--color-accent);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 500;
+      }
+
+      .quote {
+        font-style: italic;
+        border-left: 3px solid var(--color-accent);
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+        color: var(--color-text-secondary);
+      }
+
+      /* ===== PASIONES ===== */
+      .passions-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .passion-card {
+        background-color: var(--color-secondary);
+        border-radius: var(--border-radius);
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+        border: 1px solid transparent;
+      }
+
+      .passion-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--color-accent);
+      }
+
+      .passion-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--color-accent);
+      }
+
+      /* ===== ESENCIA ===== */
+      .essence-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.5rem;
+      }
+
+      .essence-item {
+        text-align: center;
+        padding: 1.5rem 1rem;
+        background-color: var(--color-secondary);
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+      }
+
+      .essence-item:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+
+      .essence-item h4 {
+        color: var(--color-accent);
+        margin-bottom: 0.5rem;
+      }
+
+      /* ===== GALERÍA ===== */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .gallery-item {
+        height: 250px;
+        background-color: var(--color-secondary);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-secondary);
+        font-style: italic;
+        transition: var(--transition);
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.03);
+      }
+
+      /* ===== CTA ===== */
+      .cta {
+        text-align: center;
+        padding: 6rem 0;
+        background: linear-gradient(
+          135deg,
+          var(--color-secondary) 0%,
+          var(--color-primary) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,215,0,0.05)"/></svg>')
+          no-repeat center center;
+        background-size: cover;
+        z-index: 0;
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .cta h2 {
+        margin-bottom: 1.5rem;
+      }
+
+      .cta p {
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        color: var(--color-text-secondary);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background-color: var(--color-secondary);
+        padding: 4rem 0 2rem;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+      }
+
+      .footer-info h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-info p {
+        margin-bottom: 0;
+        color: var(--color-text-secondary);
+      }
+
+      .footer-social {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--color-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .social-icon:hover {
+        background-color: var(--color-accent);
+        color: var(--color-primary);
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid var(--color-border);
+        color: var(--color-text-secondary);
+        font-size: 0.9rem;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 992px) {
+        h1 {
+          font-size: 3rem;
+        }
+
+        .hero-title {
+          font-size: 3rem;
+        }
+
+        .hero-content {
+          width: 100%;
+          text-align: center;
+        }
+
+        .hero-image {
+          display: none;
+        }
+
+        .chapter-content {
+          grid-template-columns: 1fr;
+        }
+
+        .passions-grid,
+        .essence-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-toggle {
+          display: block;
+        }
+
+        .nav-menu {
+          position: fixed;
+          top: 70px;
+          right: -100%;
+          width: 80%;
+          height: calc(100vh - 70px);
+          background-color: var(--color-secondary);
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          padding-top: 3rem;
+          transition: var(--transition);
+          box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-menu.active {
+          right: 0;
+        }
+
+        .nav-menu li {
+          margin: 1.5rem 0;
+        }
+
+        .passions-grid,
+        .essence-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+          gap: 2rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        section {
+          padding: 4rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header y Navegación -->
+    <header id="header">
+      <div class="container nav-container">
+        <a href="#" class="logo">JHON<span>ESTIVEN</span></a>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#capitulo1">Capítulo I</a></li>
+          <li><a href="#capitulo2">Capítulo II</a></li>
+          <li><a href="#capitulo3">Capítulo III</a></li>
+          <li><a href="#capitulo4">Capítulo IV</a></li>
+          <li><a href="#pasiones">Pasiones</a></li>
+          <li><a href="#galeria">Galería</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-subtitle">La Vida es un Parche</p>
+          <h1 class="hero-title">Jhon Estiven<br />González Marín</h1>
+          <p class="hero-description">
+            Una historia de disciplina, familia, sueños grandes y una sonrisa
+            que nunca se apaga.
+          </p>
+          <a href="#capitulo1" class="btn">Comenzar a Leer</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- REEMPLAZAR CON IMAGEN PERSONAL -->
+        <img
+          src="https://www.shutterstock.com/image-vector/june-7-2024-batman-illustration-600nw-2481357159.jpg"
+          width="600px"
+          alt="Yo"
+        />
+      </div>
+    </section>
+
+    <!-- Capítulo I -->
+    <section class="section-dark" id="capitulo1">
+      <div class="container">
+        <div class="chapter">
+          <div class="chapter-content fade-in">
+            <div class="chapter-image">
+              <!-- REEMPLAZAR CON IMAGEN RELACIONADA -->
+              <img
+                src="https://t4.ftcdn.net/jpg/02/38/09/39/360_F_238093946_0T1s90e2drQSPGQt9EmHMPzHbT2QVGjM.jpg"
+                width="1500px"
+                alt="Cali"
+              />
+            </div>
+            <div class="chapter-text">
+              <p class="chapter-number">Capítulo I</p>
+              <h2>Raíces en Cali: Donde Nace el Fuego</h2>
+              <p>
+                Nací en Cali, Valle del Cauca, una ciudad llena de ritmo, sabor
+                y resiliencia. Crecí en el barrio Popular, un lugar donde las
+                calles enseñan tanto como las aulas y donde la vida te prende
+                fuego en el alma para no rendirte jamás.
+              </p>
+              <p>
+                Mi familia no es numerosa en cantidad, pero sí gigante en
+                calidad. Mi papá William y mi mamá Dianelly han sido mis
+                ejemplos de amor y trabajo duro. Mi hermano Kevin, mi parcero
+                eterno. Y mis dos compañeros peludos, Kurama y Happy, que
+                completan este combo perfecto.
+              </p>
+              <p class="quote">
+                No crecimos con abundancia material, pero sí con lo más valioso:
+                apoyo real, risas sinceras y una unión indestructible. En mi
+                casa nadie camina solo. Cuando uno cae, todos bajamos; cuando
+                uno sube, todos celebramos. Ese es mi origen, mi orgullo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Capítulo II -->
+    <section id="capitulo2">
+      <div class="container">
+        <div class="chapter">
+          <div class="chapter-content fade-in">
+            <div class="chapter-text">
+              <p class="chapter-number">Capítulo II</p>
+              <h2>El Camino del Código: SENA, Disciplina y Nivel Up</h2>
+              <p>
+                Mi historia académica se escribió con esfuerzo, no privilegio.
+                El ICFES no me dio el puntaje para una universidad pública —y no
+                voy a mentir, dolió— pero nunca me detuvo. La vida me abrió otra
+                puerta: el SENA.
+              </p>
+              <p>
+                Entrar fue una decisión clave. Allí estudié Tecnología en
+                Análisis y Desarrollo de Sistemas de Información y aprendí lo
+                que es trabajar con disciplina, con hambre de aprender, sin
+                excusas.
+              </p>
+              <p class="quote">
+                Lo confirmé el día que expusimos nuestro proyecto formativo.
+                Entre ocho grupos, el nuestro fue elegido el mejor. Ese día
+                entendí algo: No importa de dónde vengas, importa lo que haces
+                para llegar donde quieres estar.
+              </p>
+              <p>
+                Las prácticas no me dejaron contratado —otra caída— pero las
+                caídas son parte del plan cuando estás construyendo grande.
+              </p>
+              <p>
+                Hoy trabajo freelance cuando sale, sigo aprendiendo, sigo
+                empujando. Porque la tecnología nunca se detiene… y yo tampoco.
+              </p>
+            </div>
+            <div class="chapter-image">
+              <!-- REEMPLAZAR CON IMAGEN RELACIONADA -->
+              <img
+                src="https://kreasikita.or.id/storage/artikel/1735440631_internship-rendi-photo-backend.png"
+                alt="Programación"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Capítulo III -->
+    <section class="section-dark" id="capitulo3">
+      <div class="container">
+        <div class="chapter">
+          <div class="chapter-content fade-in">
+            <div class="chapter-image">
+              <!-- REEMPLAZAR CON IMAGEN RELACIONADA -->
+              <img
+                src="https://media.istockphoto.com/id/481766414/es/foto/bandera-y-church-en-guayaquil.jpg?s=612x612&w=0&k=20&c=88OO2aWG6rnqRBpJyzhqsWEBX5YXxnbiJ2r-JlghsuA="
+                alt="Ecuador"
+              />
+            </div>
+            <div class="chapter-text">
+              <p class="chapter-number">Capítulo III</p>
+              <h2>Viajes, Ritmo y Aventura</h2>
+              <p>
+                Viajar me abrió los ojos y me agrandó el corazón. Popayán,
+                Bogotá, Pasto, Ecuador… Cada sitio me enseñó algo, pero Ecuador
+                me marcó: su cultura, la gente, los colores, las fiestas. Ver el
+                mundo con mi familia fue una experiencia que no cambio por nada.
+              </p>
+              <p>
+                Soy un pelado alegre, de buen humor, de buena energía. Me gusta
+                el GYM, los videojuegos, bailar (aunque no sea profesional 😅) y
+                acampar bajo el cielo, donde uno recuerda que la vida es simple,
+                bonita y nuestra.
+              </p>
+              <p class="quote">
+                Yo no me escondo del dolor, pero tampoco me dejo atrapar. No
+                importa lo que pase —yo siempre saco luz de cualquier sombra.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Capítulo IV -->
+    <section id="capitulo4">
+      <div class="container">
+        <div class="chapter">
+          <div class="chapter-content fade-in">
+            <div class="chapter-text">
+              <p class="chapter-number">Capítulo IV</p>
+              <h2>Sueños a 1000 por Hora</h2>
+              <p>Mis próximos pasos no son deseos: son objetivos.</p>
+              <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem">
+                <li>Ser Ingeniero de Sistemas</li>
+                <li>Especialización</li>
+                <li>Mi moto, mi carro</li>
+                <li>Mi hogar propio</li>
+                <li>
+                  Vivir aventuras en Estados Unidos, Europa, Canadá y Brasil
+                </li>
+              </ul>
+              <p>
+                Y sobre todo: usar la tecnología para ayudar, crear, mejorar
+                vidas. La evolución nunca para —y yo tampoco voy a parar.
+              </p>
+              <p class="quote">
+                La vida es un parche… y yo estoy armando el mío con disciplina,
+                alegría y visión.
+              </p>
+            </div>
+            <div class="chapter-image">
+              <!-- REEMPLAZAR CON IMAGEN RELACIONADA -->
+              <img
+                src="https://i.pinimg.com/1200x/f2/d3/c7/f2d3c7a1a9ba70840072aa4a5a7d88ea.jpg"
+                alt="carro"
+                width="600px"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Esencia -->
+    <section class="section-dark">
+      <div class="container">
+        <div class="section-title fade-in">
+          <h2>Mi Esencia</h2>
+        </div>
+        <div class="essence-grid">
+          <div class="essence-item fade-in">
+            <h4>Atento</h4>
+            <p>Siempre presente, siempre escuchando</p>
+          </div>
+          <div class="essence-item fade-in">
+            <h4>Alegre</h4>
+            <p>Buena energía contagiosa</p>
+          </div>
+          <div class="essence-item fade-in">
+            <h4>Respetuoso</h4>
+            <p>Valoro a cada persona</p>
+          </div>
+          <div class="essence-item fade-in">
+            <h4>Optimista</h4>
+            <p>Veo oportunidades donde otros ven problemas</p>
+          </div>
+          <div class="essence-item fade-in">
+            <h4>Disciplinado</h4>
+            <p>Compromiso con mis metas</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pasiones -->
+    <section id="pasiones">
+      <div class="container">
+        <div class="section-title fade-in">
+          <h2>Mis Pasiones</h2>
+        </div>
+        <div class="passions-grid">
+          <div class="passion-card fade-in">
+            <div class="passion-icon">💻</div>
+            <h3>Tecnología</h3>
+            <p>
+              La innovación tecnológica como motor de cambio y herramienta para
+              resolver problemas complejos de manera elegante.
+            </p>
+          </div>
+          <div class="passion-card fade-in">
+            <div class="passion-icon">🌎</div>
+            <h3>Viajes</h3>
+            <p>
+              Explorar nuevos horizontes, sumergirme en culturas diversas y
+              encontrar inspiración en cada rincón del mundo.
+            </p>
+          </div>
+          <div class="passion-card fade-in">
+            <div class="passion-icon">🏋️</div>
+            <h3>GYM</h3>
+            <p>
+              Disciplina corporal y mental, superación personal y bienestar
+              integral.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="section-dark" id="galeria">
+      <div class="container">
+        <div class="section-title fade-in">
+          <h2>Galería</h2>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item fade-in">
+            <!-- REEMPLAZAR CON FOTO PERSONAL -->
+            <img
+              src="https://media.istockphoto.com/id/1178852373/es/foto/bandera-canadiense-ondeando-sobre-la-ciudad-vieja-de-quebec.jpg?s=612x612&w=0&k=20&c=o3U-FztKSXou7rsSfFgoTnwxv_xzZjsld7hF4q8AjDU="
+              alt="canada"
+            />
+          </div>
+          <div class="gallery-item fade-in">
+            <!-- REEMPLAZAR CON FOTO PERSONAL -->
+            <img
+              src="https://www.telemadrid.es/2018/01/16/programas/madrilenos-por-el-mundo/Cali-capital-salsa-ritmo_1976822358_4950779_1300x731.jpg"
+              alt="salsa"
+              width="500px"
+            />
+          </div>
+          <div class="gallery-item fade-in">
+            <!-- REEMPLAZAR CON FOTO PERSONAL -->
+            <img
+              src="https://dghqs88jwcgws.cloudfront.net/wp-content/uploads/2024/02/programador_880_x_450_px.webp?x80654"
+              width="500px"
+              alt="programacion"
+            />
+          </div>
+          <div class="gallery-item fade-in">
+            <!-- REEMPLAZAR CON FOTO PERSONAL -->
+            <img
+              src="https://cdn0.uncomo.com/es/posts/5/8/6/cuantas_calorias_se_queman_en_el_gym_48685_orig.jpg"
+              alt="gym"
+              width="500px"
+            />
+          </div>
+          <div class="gallery-item fade-in">
+            <!-- REEMPLAZAR CON FOTO PERSONAL -->
+            <img
+              src="https://www.uts.edu.co/sitio/wp-content/uploads/2024/04/FOTO-GRADO-1.jpg"
+              width="500px"
+              alt="grado"
+            />
+          </div>
+          <div class="gallery-item fade-in">
+            <!-- REEMPLAZAR CON FOTO PERSONAL -->
+            <img
+              src="https://seminariobilbao.org/wp-content/uploads/2022/05/La-familia-cristiana-como-centro-de-salud-mental-1030x369.jpg"
+              alt="familia"
+              width="750px"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-content fade-in">
+          <h2>Sigue mi historia</h2>
+          <p>
+            Esta narrativa sigue escribiéndose cada día. Si quieres conocer más
+            sobre mi trabajo, proyectos futuros o simplemente conectar, no dudes
+            en contactarme.
+          </p>
+          <a href="mailto:zurimoto987@gmail.com" class="btn">Contáctame</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-info">
+            <h3>Jhon Estiven González Marín</h3>
+            <p>Cali, Valle del Cauca, Colombia</p>
+            <p>zurimoto987@gmail.com</p>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="social-icon"> in </a>
+            <a href="#" class="social-icon"> gh </a>
+            <a href="#" class="social-icon"> ig </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 Jhon Estiven González Marín. La vida es un parche.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Efecto de scroll en el header
+      window.addEventListener("scroll", function () {
+        const header = document.getElementById("header");
+        if (window.scrollY > 50) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      // Menú móvil
+      const mobileToggle = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+
+      mobileToggle.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+      });
+
+      // Cerrar menú al hacer clic en un enlace
+      const navLinks = document.querySelectorAll(".nav-menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          navMenu.classList.remove("active");
+        });
+      });
+
+      // Animación de aparición al hacer scroll
+      const fadeElements = document.querySelectorAll(".fade-in");
+
+      const fadeInOnScroll = function () {
+        fadeElements.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+
+          if (elementTop < window.innerHeight - elementVisible) {
+            element.classList.add("visible");
+          }
+        });
+      };
+
+      window.addEventListener("scroll", fadeInOnScroll);
+      // Ejecutar una vez al cargar la página
+      fadeInOnScroll();
+    </script>
+  </body>
+</html>

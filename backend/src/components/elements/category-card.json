@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_elements_category_cards",
+  "info": {
+    "displayName": "Category card",
+    "icon": "dashboard"
+  },
+  "options": {},
+  "attributes": {
+    "titleCategory": {
+      "type": "string",
+      "required": true
+    },
+    "imageCategory": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    }
+  },
+  "config": {}
+}
